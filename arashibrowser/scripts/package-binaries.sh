@@ -6,11 +6,25 @@ cd "$ROOT_DIR"
 
 LINUX_OUT="$ROOT_DIR/bin/linux-x86_64"
 WINDOWS_OUT="$ROOT_DIR/bin/windows-x86_64"
+MACOS_OUT="$ROOT_DIR/bin/macos-$(uname -m)"
 
-mkdir -p "$LINUX_OUT" "$WINDOWS_OUT"
+mkdir -p "$WINDOWS_OUT"
 
 cargo build --release -p arashibrowser
-cp "target/release/arashibrowser" "$LINUX_OUT/arashibrowser"
+
+case "$(uname -s)" in
+  Linux)
+    mkdir -p "$LINUX_OUT"
+    cp "target/release/arashibrowser" "$LINUX_OUT/arashibrowser"
+    ;;
+  Darwin)
+    mkdir -p "$MACOS_OUT"
+    cp "target/release/arashibrowser" "$MACOS_OUT/arashibrowser"
+    ;;
+  *)
+    echo "Host packaging is only configured for Linux and macOS" >&2
+    ;;
+esac
 
 if command -v cargo-xwin >/dev/null 2>&1; then
   cargo xwin build --release --target x86_64-pc-windows-msvc -p arashibrowser

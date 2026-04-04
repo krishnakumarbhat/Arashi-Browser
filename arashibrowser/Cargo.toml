@@ -3,8 +3,9 @@ members = ["crates/arashi-core", "crates/arashibrowser"]
 resolver = "2"
 
 [workspace.package]
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
+license = "MIT"
 
 [workspace.dependencies]
 adblock = { version = "0.12.0", default-features = false, features = ["full-regex-handling"] }

@@ -90,6 +90,8 @@ Once the history is clean:
 git push origin main
 ```
 
+After that initial push, use `docs/releasing.md` for tagged GitHub Releases that publish Linux, Windows, and macOS binaries.
+
 If you are publishing the project publicly for the first time, also make sure the repository includes:
 
 - a complete `README.md`

@@ -2,6 +2,7 @@
 name = "arashibrowser"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 
 [dependencies]
 adblock.workspace = true

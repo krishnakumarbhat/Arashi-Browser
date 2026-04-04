@@ -2,7 +2,7 @@
 
 Arashi Browser is a Rust desktop application that combines Brave-style privacy decisions with a BrowserOS-inspired assistant workspace and a Servo runtime handoff path when a Servo binary is available.
 
-If you plan to contribute, start with `CONTRIBUTING.md`. If you are preparing a public push or first GitHub publication, use `docs/pushing-to-github.md` as the release checklist.
+If you plan to contribute, start with `CONTRIBUTING.md`. If you are preparing a public push or first GitHub publication, use `docs/pushing-to-github.md` as the release checklist. If you are publishing binaries on GitHub Releases, use `docs/releasing.md`.
 
 This build is intentionally grounded in what can be compiled and shipped from this workspace today:
 
@@ -82,6 +82,10 @@ bin/windows-x86_64/arashibrowser.exe
 Those files are intentionally ignored in git. For public releases, publish binaries through GitHub Releases or another release channel instead of committing them to the repository.
 
 The Windows artifact is produced with `cargo xwin` when that toolchain is available on the host.
+
+## License
+
+This project is licensed under the MIT License. See `LICENSE` for the full text.
 
 ## Product Decisions Encoded Here
 
