@@ -1,0 +1,25 @@
+[package]
+name = "arashibrowser"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+adblock.workspace = true
+anyhow.workspace = true
+arashi-core = { path = "../arashi-core" }
+chrono.workspace = true
+clap.workspace = true
+dirs.workspace = true
+eframe.workspace = true
+hickory-resolver.workspace = true
+scraper.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+webbrowser.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+reqwest = { version = "0.12.15", default-features = false, features = ["blocking", "native-tls"] }
+
+[target.'cfg(not(target_os = "windows"))'.dependencies]
+reqwest = { version = "0.12.15", default-features = false, features = ["blocking", "rustls-tls"] }

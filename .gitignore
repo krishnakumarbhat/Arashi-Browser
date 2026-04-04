@@ -1,0 +1,12 @@
+# Rust build output
+target/
+
+# Local packaged binaries
+arashibrowser/bin/
+
+# Editor state
+.vscode/
+
+# Common local noise
+*.log
+.DS_Store
